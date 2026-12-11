@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceMute</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="" width="36" height="36">
+    <h1>FaceMute</h1>
+    <label class="switch">
+      <input type="checkbox" id="enabled" aria-label="Filter X posts" role="switch" disabled>
+      <span aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <main>
+    <h2>Muted faces</h2>
+    <ul id="people"></ul>
+    <p id="empty" hidden>There are no muted faces yet.</p>
+
+    <details>
+      <summary>Add a face</summary>
+      <form id="enroll">
+        <label for="name">Name</label>
+        <input id="name" maxlength="50" required placeholder="e.g. Clavicular">
+        <div id="dropzone" class="dropzone">
+          <label for="photo">Drop a photo or choose a file</label>
+          <input id="photo" type="file" accept="image/*">
+        </div>
+        <label for="photo-url">Or paste an image URL</label>
+        <input id="photo-url" type="url" maxlength="2048" placeholder="https://…" autocomplete="off">
+        <button class="primary" type="submit">Save reference</button>
+      </form>
+    </details>
+    <p id="status" role="status" hidden></p>
+  </main>
+
+  <footer><button id="open-settings" type="button">Open settings</button></footer>
+</body>
+</html>

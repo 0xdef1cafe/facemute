@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "FaceMute",
+  "version": "0.5.0",
+  "description": "Cover media or hide X posts that show faces you've muted.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["https://pbs.twimg.com/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "FaceMute", "default_popup": "popup.html"},
+  "options_ui": {"page": "options.html", "open_in_tab": true},
+  "icons": {"128": "icon.png"},
+  "content_scripts": [{
+    "matches": ["https://x.com/*", "https://twitter.com/*", "https://www.twitter.com/*"],
+    "js": ["feed.js"],
+    "css": ["feed.css"],
+    "run_at": "document_start"
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; img-src 'self' data:; connect-src 'self' https:"
+  }
+}

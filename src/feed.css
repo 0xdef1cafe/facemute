@@ -1,0 +1,88 @@
+[data-facemute-pending], [data-facemute-video-checking] {
+  visibility: hidden !important;
+}
+
+[data-facemute-hidden],
+:is([data-testid="cellInnerDiv"], main ul > li[data-index]):has([data-facemute-hidden]):not(:has(:is(article[data-testid="tweet"], [role="article"][data-href], [data-navigation-stop]:not([role="article"]) > article:not([role])):not([data-facemute-hidden]))) {
+  display: none !important;
+}
+
+[data-facemute-covered] {
+  visibility: hidden !important;
+}
+
+[data-facemute-cover-anchor] {
+  position: relative !important;
+}
+
+.facemute-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+.facemute-notice:not([hidden]) {
+  position: absolute !important;
+  display: flex !important;
+  box-sizing: border-box !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  overflow: hidden !important;
+  padding: 8px !important;
+  border-radius: 12px !important;
+  border: 1px solid #4c6f62 !important;
+  background: #1e3029 !important;
+  color: #eaf7f0 !important;
+  text-align: center !important;
+  font: 14px/1.3 system-ui, sans-serif !important;
+  pointer-events: auto !important;
+}
+
+.facemute-notice-mark {
+  position: relative !important;
+  width: 28px !important;
+  height: 28px !important;
+  flex: none !important;
+  color: #b7ead2 !important;
+  border: 2px solid currentColor !important;
+  border-radius: 7px !important;
+}
+
+.facemute-notice-mark::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 11px !important;
+  left: 4px !important;
+  width: 16px !important;
+  height: 2px !important;
+  background: currentColor !important;
+  transform: rotate(-44deg) !important;
+}
+
+.facemute-notice button {
+  border: 1px solid #70998a !important;
+  border-radius: 99px !important;
+  background: #30483e !important;
+  color: #eaf7f0 !important;
+  font: 600 12px/1.2 system-ui, sans-serif !important;
+  padding: 5px 11px !important;
+  cursor: pointer !important;
+}
+
+.facemute-notice button:focus-visible {
+  outline: 2px solid #b7ead2 !important;
+  outline-offset: 2px !important;
+}
+
+.facemute-notice.facemute-notice-compact {
+  gap: 4px !important;
+  font-size: 12px !important;
+  border-radius: 7px !important;
+}
+
+.facemute-notice-compact .facemute-notice-mark {
+  display: none !important;
+}

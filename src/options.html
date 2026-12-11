@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceMute settings</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><img src="icon.png" alt="" width="38" height="38">FaceMute</div>
+      <label class="switch">
+        <span>Filter X posts</span>
+        <input id="enabled" type="checkbox" role="switch" disabled>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">
+      <h1>Settings</h1>
+      <p>Choose whose face to mute and what appears in your X timeline.</p>
+    </div>
+    <div class="columns">
+      <section class="roster" aria-labelledby="faces-title">
+        <h2 id="faces-title">Muted faces</h2>
+        <ul id="people"></ul>
+        <p id="empty" hidden>There are no muted faces yet. Add one below.</p>
+        <form id="enroll" aria-labelledby="add-heading">
+          <h3 id="add-heading">Add a face</h3>
+          <div class="input-group">
+            <label for="name">Name</label>
+            <input id="name" maxlength="50" required placeholder="Enter a name">
+          </div>
+          <div id="dropzone" class="input-group dropzone">
+            <label for="photo">Drop a photo or choose a file</label>
+            <input id="photo" type="file" accept="image/*">
+          </div>
+          <div class="input-group">
+            <label for="photo-url">Or paste an image URL</label>
+            <input id="photo-url" type="url" maxlength="2048" placeholder="https://…" autocomplete="off">
+          </div>
+          <button class="primary" type="submit">Save reference</button>
+        </form>
+      </section>
+
+      <section class="presentation" aria-labelledby="display-title">
+        <h2 id="display-title">Timeline display</h2>
+        <fieldset aria-label="When a muted face matches">
+          <label class="choice">
+            <input type="radio" name="display" value="hide" disabled>
+            <span><strong>Hide the post</strong><small>Remove the whole post from your timeline.</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="display" value="cover" disabled>
+            <span><strong>Cover matching media</strong><small>Keep the text and replace the matching image or video preview with a notice.</small></span>
+          </label>
+        </fieldset>
+        <label class="video-option">
+          <input id="filter-videos" type="checkbox" disabled>
+          <span><strong>Check playing videos</strong><small>Match faces as the video plays.</small></span>
+        </label>
+        <div class="preview" id="display-preview" data-display="hide">
+          <span class="preview-label">Preview</span>
+          <div class="preview-content">
+            <p class="preview-hide">The matching post is hidden.</p>
+            <div class="preview-cover">
+              <img src="icon.png" width="30" height="30" alt="">
+              <strong>This contains a muted face.</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p id="status" role="status" hidden></p>
+    <footer>Face matching runs on this device.</footer>
+  </main>
+</body>
+</html>
