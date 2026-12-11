@@ -4,9 +4,9 @@ FaceMute hides X posts or covers matching media when a muted face appears in an 
 
 ## Install in Brave
 
-In the yellow Brave profile, open `brave://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the `facemute` folder. The `dist/` folder also works as a standalone build. Load one copy and refresh any open X tabs.
+Download the FaceMute ZIP from [GitHub Releases](https://github.com/0xdef1cafe/facemute/releases) and unzip it. Open `brave://extensions` (or `chrome://extensions` in Chrome), enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`. Refresh any open X tabs.
 
-To rebuild the extension, run `npm ci` and `npm run build`. Select **Reload** on the FaceMute extension card and refresh X.
+To build from source, run `npm ci` and `npm run build`. Load either the project folder or its self-contained `dist/` folder. After rebuilding, select **Reload** on the FaceMute extension card and refresh X.
 
 ## Settings
 
